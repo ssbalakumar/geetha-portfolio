@@ -1,0 +1,96 @@
+---
+import Header from "../components/Header.astro";
+import Project from "../components/Project.astro";
+import Sidebar from "../components/Sidebar.astro";
+const projects = [
+    {
+        title: "E-commerce Product Delivery Prediction",
+        desc: [
+            "Developed machine learning models to predict product delivery timeliness for an international e-commerce company",
+            "Analyzed customer behavior patterns including care calls, ratings, prior purchases, and shipment modes",
+            "Implemented multiple ML algorithms (Logistic Regression, Decision Tree, Random Forest, KNN)",
+            "Enhanced customer satisfaction and optimized logistics through accurate delivery predictions",
+        ],
+        tech: ["Python", "Scikit-learn", "Pandas", "NumPy", "Jupyter Notebook"],
+        link: "https://github.com/geethaanalyst/E-commerce-Product-Delivery-Prediction",
+    },
+    {
+        title: "Predicting Used Car Prices",
+        desc: [
+            "Developed robust ML model to accurately predict used car prices for a leading marketplace",
+            "Analyzed market data across major metro cities to optimize pricing recommendations",
+            "Performed comprehensive EDA including body style distribution and influential factor analysis",
+            "Improved inventory management and empowered informed decision-making for buyers and sellers",
+        ],
+        tech: [
+            "Python",
+            "Regression",
+            "Pandas",
+            "Scikit-learn",
+            "Jupyter Notebook",
+        ],
+        link: "https://github.com/geethaanalyst/Predicting-Used-Car-Prices",
+    },
+    {
+        title: "Company Bankruptcy Prediction",
+        desc: [
+            "Created predictive model to accurately forecast company bankruptcies for financial institutions",
+            "Improved risk assessment and informed lending decisions through data-driven insights",
+            "Analyzed key financial indicators and features correlating with bankruptcy risk",
+            "Optimized financial portfolio management and reduced credit risk exposure",
+        ],
+        tech: [
+            "Python",
+            "Classification",
+            "Financial Analysis",
+            "Scikit-learn",
+            "Pandas",
+        ],
+        link: "https://github.com/geethaanalyst/Predicting_Company_Bankruptcies",
+    },
+];
+---
+
+<!doctype html>
+<html>
+    <Header title="Projects | Geetha Muthuraj" />
+    <body>
+        <div class="content">
+            <Sidebar selectedItem="data-analytics" />
+            <nav class="main">
+                <div class="container">
+                    <div class="back-nav-container">
+                        <a href="/" class="back-nav-button w-inline-block"
+                            ><img
+                                src="/assets/back.svg"
+                                loading="lazy"
+                                alt=""
+                                class="back-nav-img"
+                            />
+                            <div>Back</div></a
+                        >
+                    </div>
+                    <div class="content-container">
+                        <h1>Projects</h1>
+                        <section class="items-container">
+                            <div class="resouce-items">
+                                {
+                                    projects.map((project) => (
+                                        <Project
+                                            title={project.title}
+                                            desc={project.desc}
+                                            tech={project.tech}
+                                            link={project.link}
+                                        />
+                                    ))
+                                }
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!--[if lte IE 9]><script src="//cdnjs.cloudflare.com/ajax/libs/placeholders/3.0.2/placeholders.min.js"></script><![endif]-->
+    </body>
+</html>

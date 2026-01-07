@@ -1,62 +1,89 @@
 ---
-import Header from '../components/Header.astro';
-import Project from '../components/Project.astro';
-import Sidebar from '../components/Sidebar.astro';
+import Header from "../components/Header.astro";
+import Project from "../components/Project.astro";
+import Sidebar from "../components/Sidebar.astro";
 const projects = [
   {
-    title: "TeleJS",
+    title: "Clustering Solar Energy Production Zones",
     desc: [
-      "Built a lightweight, open-source Slack API framework for efficient bot development",
-      "Developed in Node.js and published as an NPM package"
+      "Leveraged data containing information on existing solar power projects within the target area",
+      "Analyzed geographical zones to group clusters of geographical areas based on energy production",
+      "Provided insights on overall energy production optimization",
     ],
-    tech: ["Node.js", "NPM"]
+    tech: ["Python", "Clustering", "Data Analysis", "Geospatial Analysis"],
   },
   {
-    title: "pyPrompter",
+    title: "Predicting Solar Energy Production",
     desc: [
-      "Contributed to a popular open-source Python pip package for building interactive CLIs",
-      "Developed a feature that lets you 'freeze' inquirer choices"
+      "Developed machine learning model to accurately predict annual solar energy production",
+      "Analyzed variables such as developer, region, and equipment for future installations",
+      "Provided customers with informed choices regarding equipment selection and maximizing returns on investment",
     ],
-    tech: ["Python"]
+    tech: ["Python", "Machine Learning", "Regression", "Predictive Modeling"],
   },
   {
-    title: "WebAssetHub",
+    title: "E-commerce Product Delivery Prediction",
     desc: [
-      "Created a web scraper tool that monitors digital assets across multiple platforms and offers them at competitive prices",
-      "Sold over 700 items"
+      "Developed robust machine learning models to accurately predict product delivery timeliness",
+      "Improved customer satisfaction and optimized logistics through accurate delivery predictions",
+      "Analyzed factors affecting delivery performance including shipment modes and customer behavior",
     ],
-    tech: ["Python", "Selenium"]
-  }
+    tech: ["Python", "Scikit-learn", "Pandas", "NumPy", "Jupyter Notebook"],
+    link: "https://github.com/geethaanalyst/E-commerce-Product-Delivery-Prediction",
+  },
+  {
+    title: "Predicting Used Car Prices",
+    desc: [
+      "Developed robust machine learning model to accurately predict used car prices in the market",
+      "Improved pricing recommendations and optimized inventory management",
+      "Helped both buyers and sellers make informed decisions",
+    ],
+    tech: [
+      "Python",
+      "Regression",
+      "Pandas",
+      "Scikit-learn",
+      "Jupyter Notebook",
+    ],
+    link: "https://github.com/geethaanalyst/Predicting-Used-Car-Prices",
+  },
 ];
 ---
 
-<!DOCTYPE html>
-<html
->
-  <Header title="Personal Projects | Sam Bernstein" />
+<!doctype html>
+<html>
+  <Header title="Personal Projects | Geetha Muthuraj" />
   <body>
     <div class="content">
-        <Sidebar selectedItem="personal-projects" />
+      <Sidebar selectedItem="personal-projects" />
       <nav class="main">
         <div class="container">
           <div class="back-nav-container">
             <a href="/" class="back-nav-button w-inline-block"
-              ><img src="/assets/back.svg" loading="lazy" alt="" class="back-nav-img" />
+              ><img
+                src="/assets/back.svg"
+                loading="lazy"
+                alt=""
+                class="back-nav-img"
+              />
               <div>Back</div></a
             >
           </div>
           <div class="content-container">
             <h1>Personal Projects</h1>
             <section class="items-container">
-                <div class="resouce-items">
-                    {projects.map(project => (
-                      <Project 
-                        title={project.title} 
-                        desc={project.desc}
-                        tech={project.tech}
-                      />
-                    ))}
-                  </div>
+              <div class="resouce-items">
+                {
+                  projects.map((project) => (
+                    <Project
+                      title={project.title}
+                      desc={project.desc}
+                      tech={project.tech}
+                      link={project.link}
+                    />
+                  ))
+                }
+              </div>
             </section>
           </div>
         </div>

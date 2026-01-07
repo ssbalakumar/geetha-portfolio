@@ -1,0 +1,106 @@
+---
+import Header from "../components/Header.astro";
+import Project from "../components/Project.astro";
+import Sidebar from "../components/Sidebar.astro";
+const projects = [
+    {
+        title: "Executive KPI Dashboard",
+        desc: [
+            "Designed and built comprehensive executive dashboard tracking 15+ key metrics",
+            "Integrated data from multiple sources (CRM, ERP, Google Analytics)",
+            "Implemented real-time data refresh and automated email reports",
+            "Enabled C-suite to make data-driven decisions with instant visibility",
+        ],
+        tech: ["Power BI", "DAX", "Power Query", "SQL Server", "Excel"],
+    },
+    {
+        title: "Marketing Campaign Analytics",
+        desc: [
+            "Created interactive dashboards visualizing ROI across 10+ marketing channels",
+            "Tracked customer journey from awareness to conversion",
+            "Identified top-performing campaigns and optimized budget allocation",
+            "Increased marketing ROI by 25% through data-driven insights",
+        ],
+        tech: [
+            "Tableau",
+            "Google Analytics",
+            "Python",
+            "SQL",
+            "Google Data Studio",
+        ],
+    },
+    {
+        title: "Financial Performance Tracker",
+        desc: [
+            "Automated monthly financial reporting reducing manual work by 60%",
+            "Built dynamic P&L statements with drill-down capabilities",
+            "Created variance analysis comparing actuals vs budget vs forecast",
+            "Implemented alerts for key financial metrics exceeding thresholds",
+        ],
+        tech: ["Excel", "Power Pivot", "Power Query", "VBA", "SQL"],
+    },
+    {
+        title: "Customer Behavior Analytics",
+        desc: [
+            "Visualized user journey and engagement patterns across web and mobile",
+            "Created cohort analysis dashboards to track retention over time",
+            "Built funnel visualizations identifying drop-off points",
+            "Improved user retention by 20% through targeted interventions",
+        ],
+        tech: ["Tableau", "Python", "Plotly", "PostgreSQL", "Google Analytics"],
+    },
+    {
+        title: "Supply Chain Dashboard",
+        desc: [
+            "Developed real-time inventory and logistics tracking dashboard",
+            "Visualized supplier performance metrics and delivery timelines",
+            "Implemented predictive analytics for stock-out prevention",
+            "Reduced inventory costs by 15% through optimized ordering",
+        ],
+        tech: ["Power BI", "Python", "SQL", "DAX", "Azure"],
+    },
+];
+---
+
+<!doctype html>
+<html>
+    <Header title="Skill Set | Geetha Muthuraj" />
+    <body>
+        <div class="content">
+            <Sidebar selectedItem="data-visualization" />
+            <nav class="main">
+                <div class="container">
+                    <div class="back-nav-container">
+                        <a href="/" class="back-nav-button w-inline-block"
+                            ><img
+                                src="/assets/back.svg"
+                                loading="lazy"
+                                alt=""
+                                class="back-nav-img"
+                            />
+                            <div>Back</div></a
+                        >
+                    </div>
+                    <div class="content-container">
+                        <h1>Skill Set</h1>
+                        <section class="items-container">
+                            <div class="resouce-items">
+                                {
+                                    projects.map((project) => (
+                                        <Project
+                                            title={project.title}
+                                            desc={project.desc}
+                                            tech={project.tech}
+                                        />
+                                    ))
+                                }
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!--[if lte IE 9]><script src="//cdnjs.cloudflare.com/ajax/libs/placeholders/3.0.2/placeholders.min.js"></script><![endif]-->
+    </body>
+</html>
